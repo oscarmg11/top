@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import ts from 'typescript';
+globalThis.testReact = React;
+const compile = source => 'data:text/javascript;base64,' + Buffer.from(ts.transpileModule('const React = globalThis.testReact;\n' + source, { compilerOptions: { module: ts.ModuleKind.ESNext, jsx: ts.JsxEmit.React, target: ts.ScriptTarget.ES2022 } }).outputText).toString('base64');
+const source = (await readFile(new URL('../app/SiteNav.tsx', import.meta.url), 'utf8'))
+  .replace("import AnimatedBrand from './AnimatedBrand';", 'const AnimatedBrand = () => <a href="/">MyFive</a>;')
+  .replace(/import \{[\s\S]*?from '..\/components\/ui\/dropdown-menu';/, `const DropdownMenu = ({children}) => <div>{children}</div>;
+const DropdownMenuTrigger = DropdownMenu, DropdownMenuContent = DropdownMenu;
+const DropdownMenuItem = ({render,children}) => React.cloneElement(render, {}, children);`);
+const { default: Nav } = await import(compile(source));
+const render = props => renderToStaticMarkup(React.createElement(Nav, props));
+const own = render({ profileSlug: 'alice', category: 'movies' });
+assert.match(own, /href="\/movies"/);
+assert.match(own, /href="\/u\/alice"/);
+const visitor = render({ slug: 'bob', category: 'profile' });
+assert.match(visitor, /href="\/u\/bob#games"/);
+assert.match(visitor, /href="\/u\/bob#movies"/);
+assert.ok(!visitor.includes('/u/alice'));
+const editor = render({ editing: true, category: 'movies' });
+assert.match(editor, /href="\/editor\/movies"/);
+assert.match(editor, /VER MI FIVE/);
+const profileSource = await readFile(new URL('../app/u/[slug]/page.tsx', import.meta.url), 'utf8');
+assert.ok(profileSource.indexOf('id="games"') < profileSource.indexOf('id="movies"'));
+assert.match(profileSource, /MovieFive slug=\{slug\} embedded/);
+console.log('Navigation: category links, profile isolation, editor destinations and stacked sections passed.');
+const brandSource = (await readFile(new URL('../app/AnimatedBrand.tsx', import.meta.url), 'utf8')).replace("import { useEffect, useState } from 'react';", '');
+const { brandPool } = await import(compile(brandSource));
+assert.equal(new Set(brandPool()).size, 15);
+assert.equal(brandPool().filter(word => word === 'Five').length, 15);
+assert.equal(brandPool().filter(word => word === 'Cinco').length, 1);
+assert.equal(brandPool()[0], 'Five');
