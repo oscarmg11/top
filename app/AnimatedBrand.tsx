@@ -27,7 +27,7 @@ export default function AnimatedBrand() {
     motion.addEventListener('change', update);
     return () => { clearInterval(timer); motion.removeEventListener('change', update); };
   }, []);
-  return <a className="brand animated-brand" href="/" aria-label="MyFive · Inicio">
+  return <a className="brand animated-brand" href="/" aria-label="Top · Inicio">
     <span aria-hidden="true">MY</span><b key={word} aria-hidden="true">{word}</b><i aria-hidden="true">.</i>
   </a>;
 }

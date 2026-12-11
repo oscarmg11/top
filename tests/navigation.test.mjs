@@ -6,7 +6,7 @@ import ts from 'typescript';
 globalThis.testReact = React;
 const compile = source => 'data:text/javascript;base64,' + Buffer.from(ts.transpileModule('const React = globalThis.testReact;\n' + source, { compilerOptions: { module: ts.ModuleKind.ESNext, jsx: ts.JsxEmit.React, target: ts.ScriptTarget.ES2022 } }).outputText).toString('base64');
 const source = (await readFile(new URL('../app/SiteNav.tsx', import.meta.url), 'utf8'))
-  .replace("import AnimatedBrand from './AnimatedBrand';", 'const AnimatedBrand = () => <a href="/">MyFive</a>;')
+  .replace("import AnimatedBrand from './AnimatedBrand';", 'const AnimatedBrand = () => <a href="/">Top</a>;')
   .replace(/import \{[\s\S]*?from '..\/components\/ui\/dropdown-menu';/, `const DropdownMenu = ({children}) => <div>{children}</div>;
 const DropdownMenuTrigger = DropdownMenu, DropdownMenuContent = DropdownMenu;
 const DropdownMenuItem = ({render,children}) => React.cloneElement(render, {}, children);`);

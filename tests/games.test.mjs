@@ -51,7 +51,7 @@ assert.equal(
 );
 assert.equal(steamTrailer([]), '');
 const request = (query) =>
-  new Request(`https://myfive.test/api/games?${query}`);
+  new Request(`https://top.test/api/games?${query}`);
 assert.equal((await GET(request('q=elden'))).status, 401);
 globalThis.testSignedIn = true;
 assert.equal((await GET(request('id=-1'))).status, 400);

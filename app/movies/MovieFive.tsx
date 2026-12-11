@@ -144,7 +144,7 @@ export default function MovieFive({
       )}
       <section className="content-section">
         <p className="kicker">
-          MY FIVE · PELÍCULAS{data?.displayName ? ` · ${data.displayName}` : ''}
+          TOP · PELÍCULAS{data?.displayName ? ` · ${data.displayName}` : ''}
         </p>
         <h1>
           {editing

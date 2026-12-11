@@ -1,5 +1,3 @@
-'use client';
-
 import { useEffect, useState } from 'react';
 import { Check, Share2 } from 'lucide-react';
 import Review from './Review';

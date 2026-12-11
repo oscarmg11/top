@@ -86,10 +86,10 @@ assert.equal(
   ]),
   '',
 );
-const req = (q) => new Request('https://myfive.test/api/movies?' + q);
+const req = (q) => new Request('https://top.test/api/movies?' + q);
 const save = (movies) =>
   five.PUT(
-    new Request('https://myfive.test/api/movie-five', {
+    new Request('https://top.test/api/movie-five', {
       method: 'PUT',
       body: JSON.stringify({
         movies,
@@ -167,7 +167,7 @@ assert.equal(previous.trailerUrl, '');
 assert.equal(
   (
     await profile.PUT(
-      new Request('https://myfive.test/api/profile', {
+      new Request('https://top.test/api/profile', {
         method: 'PUT',
         body: JSON.stringify({
           ...previous,

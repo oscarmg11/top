@@ -1,4 +1,4 @@
-# MyFive completo — código original de Sites
+# Top completo — código original de Sites
 
 Esta entrega reemplaza al ZIP de la demo como base para continuar el producto. Contiene todos los archivos versionados del checkout original, sin sustituir APIs por localStorage ni recortar el catálogo de películas. Referencia de origen: commit f6672d26b682880a2cfcab9b76542c9f0b753e20, exportado el 4 de septiembre de 2026. Se añaden únicamente esta guía y una excepción de gitignore para la plantilla de variables.
 

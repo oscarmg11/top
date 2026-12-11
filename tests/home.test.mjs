@@ -83,7 +83,7 @@ const bannerUrl = compile(
     ),
 );
 const { default: FavoriteBanner } = await import(bannerUrl);
-const welcomeUrl = compile((await readFile(new URL('../app/Welcome.tsx', import.meta.url), 'utf8')).replace("import AnimatedBrand from './AnimatedBrand';", 'const AnimatedBrand = () => <a href="/">MyFive</a>;'));
+const welcomeUrl = compile((await readFile(new URL('../app/Welcome.tsx', import.meta.url), 'utf8')).replace("import AnimatedBrand from './AnimatedBrand';", 'const AnimatedBrand = () => <a href="/">Top</a>;'));
 const source = (
   await readFile(new URL('../app/page.tsx', import.meta.url), 'utf8')
 )

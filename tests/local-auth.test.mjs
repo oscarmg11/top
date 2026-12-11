@@ -12,7 +12,7 @@ async function load(dev) {
 const dev=await load(true), prod=await load(false);
 globalThis.testHeaders=new Headers({host:'127.0.0.1:4300','oai-authenticated-user-id':'fake','oai-authenticated-user-email':'fake@test'});
 assert.equal(await dev.getChatGPTUser(),null);
-testHeaders.set('cookie','myfive-local=1');
+testHeaders.set('cookie','top-local=1');
 assert.equal((await dev.getChatGPTUser()).userId,'local-developer');
 assert.equal(await prod.getChatGPTUser(),null);
 testHeaders.set('host','example.com');

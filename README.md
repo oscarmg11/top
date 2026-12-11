@@ -1,10 +1,10 @@
-# MyFive local
+# Top local
 
 ## Entrega para Git — 4 de septiembre de 2026
 
 Este ZIP contiene la versión local actual, no la demo ngrok ni una copia sin adaptar de Sites. Descomprime y usa la carpeta que contiene este README como raíz del repositorio. Incluye los archivos ocultos (.gitignore, plantillas y configuraciones).
 
-Para un repositorio nuevo: `git init`, `git add .`, revisar `git status` y `git commit -m "Initial MyFive local"`. Luego agregar el remoto que elijas y hacer push. Si ya clonaste un repositorio, copiar aquí el contenido y omitir git init. No se ha creado ni publicado ningún remoto automáticamente.
+Para un repositorio nuevo: `git init`, `git add .`, revisar `git status` y `git commit -m "Initial Top local"`. Luego agregar el remoto que elijas y hacer push. Si ya clonaste un repositorio, copiar aquí el contenido y omitir git init. No se ha creado ni publicado ningún remoto automáticamente.
 
 No se incluyen node_modules, dist, cachés, historial Git, claves reales ni la base local de desarrollo. Tu amigo creará una base nueva con `npm run db:local`. Sí se incluyen el esquema y las migraciones. Antes del commit, comprobar que no se agreguen .dev.vars o .wrangler.
 

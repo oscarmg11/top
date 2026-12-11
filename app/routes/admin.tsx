@@ -1,13 +1,18 @@
 import { KeyRound, ShieldCheck } from 'lucide-react';
-import { requireChatGPTUser } from '../chatgpt-auth';
+import type { LoaderFunctionArgs } from 'react-router';
+import { useLoaderData } from 'react-router';
+import { requireChatGPTUser, type ChatGPTUser } from '../chatgpt-auth';
 
-export const dynamic = 'force-dynamic';
-export default async function AdminPage() {
-  const user = await requireChatGPTUser('/admin');
+export function loader({ request }: LoaderFunctionArgs): ChatGPTUser {
+  return requireChatGPTUser(request);
+}
+
+export default function AdminPage() {
+  const user = useLoaderData<typeof loader>();
   return (
     <main className="settings-page">
       <section className="settings-card">
-        <p className="kicker">MYFIVE · ADMINISTRACIÓN</p>
+        <p className="kicker">TOP · ADMINISTRACIÓN</p>
         <h1>Integración de Steam</h1>
         <p className="settings-lead">
           La clave es una configuración general del sitio. Los usuarios nunca
@@ -21,24 +26,11 @@ export default async function AdminPage() {
           </div>
         </div>
         <ol>
-          <li>
-            <span>01</span>Obtén una clave estándar con tu cuenta de Steam.
-          </li>
-          <li>
-            <KeyRound />
-            Guárdala como <code>STEAM_API_KEY</code> en los secretos del sitio.
-          </li>
-          <li>
-            <ShieldCheck />
-            MyFive hará las consultas desde el servidor.
-          </li>
+          <li><span>01</span>Obtén una clave estándar con tu cuenta de Steam.</li>
+          <li><KeyRound />Guárdala como <code>STEAM_API_KEY</code> en los secretos del sitio.</li>
+          <li><ShieldCheck />Top hará las consultas desde el servidor.</li>
         </ol>
-        <a
-          className="admin-primary"
-          href="https://steamcommunity.com/dev/apikey"
-          target="_blank"
-          rel="noreferrer"
-        >
+        <a className="admin-primary" href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noreferrer">
           OBTENER CLAVE EN STEAM ↗
         </a>
         <footer>

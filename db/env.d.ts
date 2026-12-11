@@ -5,3 +5,4 @@ declare namespace Cloudflare {
     TMDB_READ_ACCESS_TOKEN?: string;
   }
 }
+interface Env extends Cloudflare.Env {}
